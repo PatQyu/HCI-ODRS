@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PUP ODRS · Online Document Request System</title>
+  <meta name="description" content="Redesigned PUP Online Document Request System (HCI course prototype).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-skip>Skip to main content</a>
+
+  <!-- Problem 5 fix: no custom refresh button. Problem 8 fix: no hamburger menu. -->
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <!-- Problem 4 fix: the footer is part of the normal page flow (not fixed to the viewport). -->
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <div id="print-area" class="print-area" aria-hidden="true"></div>
+
+  <noscript>
+    <p style="padding:16px">This prototype needs JavaScript enabled to run.</p>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
