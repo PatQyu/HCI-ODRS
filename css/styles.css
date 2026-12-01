@@ -683,3 +683,46 @@ a:hover { color: #1f5288; }
 /* Official PUP seal */
 img.brand-logo, img.jumbo-logo { object-fit: contain; }
 .voucher-head img { width: 48px; height: 48px; }
+
+/* =========================================================================
+   Fixes from usability feedback
+   ========================================================================= */
+
+/* Checkboxes: keep the box and its text on one aligned row
+   (".field > label" was overriding the flex layout of ".check") */
+.check, .field > label.check { display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+.check input[type=checkbox] { margin: calc((1.5em - 20px) / 2) 0 0; }
+
+/* Side-by-side fields: labels, hints and inputs share rows, so inputs line up */
+@media (min-width: 561px) {
+  .field-row > .field { display: grid; grid-template-rows: subgrid; grid-row: span 4; align-content: start; }
+  .field-row > .field > label { grid-row: 1; }
+  .field-row > .field > .hint { grid-row: 2; }
+  .field-row > .field > input,
+  .field-row > .field > .stepper { grid-row: 3; align-self: start; justify-self: start; }
+  .field-row > .field > input { justify-self: stretch; }
+  .field-row > .field > .err { grid-row: 4; }
+}
+
+/* Error summary: bullet sits beside the first line of a wrapped message */
+.error-summary .link-btn { vertical-align: top; }
+
+/* Mobile: status tracker labels no longer run into each other */
+@media (max-width: 520px) { .tracker .t { font-size: .56rem; letter-spacing: -.02em; } }
+
+/* Heuristic tags: keep sticky boxes in place
+   (position: relative was pushing "Your request" down onto the buttons) */
+html.annotate .summary[data-h] { position: sticky; }
+html.annotate .form-progress[data-h] { position: sticky; z-index: 7; }
+@media (max-width: 960px) { html.annotate .summary[data-h] { position: relative; top: auto; } }
+
+/* Heuristic tags: not clipped by scrolling or rounded containers */
+html.annotate .reg-panel[data-h] { overflow: visible; }
+html.annotate .reg-panel[data-h] .reg-panel-head { border-radius: var(--radius) var(--radius) 0 0; }
+html.annotate .main-nav [data-h], html.annotate .tabs[data-h] { outline-offset: -2px; padding-top: 16px; }
+html.annotate .main-nav [data-h]::after, html.annotate .tabs[data-h]::after { top: 2px; }
+
+/* Heuristic tags: not stacked on each other */
+html.annotate #reg[data-h], html.annotate .error-summary[data-h] { margin-top: 18px; }
+html.annotate .reg-chip[data-h]::after { right: auto; left: 6px; }
+@media (max-width: 420px) { html.annotate .header-actions[data-h]:not(:has(.btn-primary)) { display: none; } }
