@@ -419,8 +419,8 @@ function renderHeader(route) {
         ${navItem('home', 'home', 'Home', 'H')}
         ${navItem('new', 'plus', 'New request', 'N')}
         ${navItem('requests', 'file', 'My requests', 'R')}
-        ${navItem('profile', 'user', 'Profile')}
-        ${navItem('settings', 'sliders', 'Settings')}
+        ${navItem('profile', 'user', 'Profile', 'P')}
+        ${navItem('settings', 'sliders', 'Settings', 'S')}
         ${navItem('help', 'help', 'Help', '?', 'class="nav-cta"')}
       </div></nav>` : ''}`;
 }
@@ -582,7 +582,7 @@ document.addEventListener('keydown', e => {
   if (k === '/') { const s = $('[data-search]'); if (s) { e.preventDefault(); s.focus(); } return; }
   if (k === '?') { e.preventDefault(); shortcutsDialog(); return; }
   if (!me()) return;
-  const map = { n: '#/new', r: '#/requests', h: '#/home' };
+  const map = { n: '#/new', r: '#/requests', h: '#/home', p: '#/profile', s: '#/settings' };
   if (map[k.toLowerCase()]) { e.preventDefault(); location.hash = map[k.toLowerCase()]; }
 });
 
@@ -607,8 +607,10 @@ function shortcutsDialog() {
         <dt><kbd>N</kbd></dt><dd>Start a new request</dd>
         <dt><kbd>R</kbd></dt><dd>Go to My requests</dd>
         <dt><kbd>H</kbd></dt><dd>Go to Home</dd>
+        <dt><kbd>P</kbd></dt><dd>Go to Profile</dd>
+        <dt><kbd>S</kbd></dt><dd>Go to Settings</dd>
         <dt><kbd>/</kbd></dt><dd>Jump to the search box on the page</dd>
-        <dt><kbd>?</kbd></dt><dd>Show this list</dd>
+        <dt><kbd>Shift</kbd> + <kbd>?</kbd></dt><dd>Show this list</dd>
         <dt><kbd>Esc</kbd></dt><dd>Close a dialog</dd>
       </dl>`,
     actions: [{ label: 'Got it', cls: 'btn-primary' }],
@@ -1829,7 +1831,7 @@ function viewSettings() {
               ${checkField({ name: 'reduceMotion', label: 'Reduce motion and animations', checked: p.reduceMotion })}
               ${checkField({ name: 'annotate', label: 'Show heuristic tags on the page (for the HCI presentation)', checked: p.annotate })}
             </form>
-            <p class="small muted" style="margin:0">Changes apply right away. Press <kbd>?</kbd> anywhere to see keyboard shortcuts.</p>
+            <p class="small muted" style="margin:0">Changes apply right away. Press <kbd>Shift</kbd> + <kbd>?</kbd> to see keyboard shortcuts.</p>
           </div>
         </section>
       </div>
@@ -1914,7 +1916,7 @@ function viewHelp(r) {
       <li><strong>Lost access to your email?</strong> Visit the Student Records Section – Receiving Window with a valid ID to request an email update.</li>
       <li><strong>Already have an account?</strong> Don’t create a second one — duplicate accounts delay your requests. Recover the existing account instead.</li></ul>` },
     { id: 'shortcuts', ic: 'keyboard', title: 'Keyboard shortcuts', body: `
-      <dl class="shortcut-list"><dt><kbd>N</kbd></dt><dd>New request</dd><dt><kbd>R</kbd></dt><dd>My requests</dd><dt><kbd>H</kbd></dt><dd>Home</dd><dt><kbd>/</kbd></dt><dd>Search on the page</dd><dt><kbd>?</kbd></dt><dd>Show all shortcuts</dd></dl>` },
+      <dl class="shortcut-list"><dt><kbd>N</kbd></dt><dd>New request</dd><dt><kbd>R</kbd></dt><dd>My requests</dd><dt><kbd>H</kbd></dt><dd>Home</dd><dt><kbd>P</kbd></dt><dd>Profile</dd><dt><kbd>S</kbd></dt><dd>Settings</dd><dt><kbd>/</kbd></dt><dd>Search on the page</dd><dt><kbd>Shift</kbd> + <kbd>?</kbd></dt><dd>Show all shortcuts</dd></dl>` },
     { id: 'contact', ic: 'phone', title: 'Contact the Registrar', body: `
       <ul class="contact-list"><li>${icon('phone')}<span>5335-1787 local 285, 238, 389, 293, 740</span></li>
       <li>${icon('mail')}<span>registrar@pup.edu.ph</span></li>
@@ -1992,7 +1994,7 @@ function viewHci() {
     ['H4', 'Consistency and standards', ['One header, navigation and button style on every page', 'Primary actions always maroon, on the right; Cancel always on the left', 'Same field, error and stepper components across all forms']],
     ['H5', 'Error prevention', ['Inline validation with format hints (mobile, ZIP, student number)', 'Steppers with min/max limits; buttons disable at the limits', 'Caps Lock warning; confirm-email and confirm-password checks', 'Review step and confirmation checkbox before submitting']],
     ['H6', 'Recognition rather than recall', ['Program and “documents for” locked from the profile, so they never need re-entering', 'All options visible as buttons and chips, not hidden in drop-downs', 'Running summary of selected documents and total', 'Control number shown with a copy button']],
-    ['H7', 'Flexibility and efficiency of use', ['Keyboard shortcuts (N, R, H, /, ?)', 'Search and category chips in the document list', 'Return to the intended page after logging in; “Keep me logged in” option', 'Text-size and contrast preferences']],
+    ['H7', 'Flexibility and efficiency of use', ['Keyboard shortcuts (N, R, H, P, S, /, Shift + ?)', 'Search and category chips in the document list', 'Return to the intended page after logging in; “Keep me logged in” option', 'Text-size and contrast preferences']],
     ['H8', 'Aesthetic and minimalist design', ['Advisories moved to short announcements on the Home side panel', 'Removed refresh button, hamburger menu and floating footer', 'Generous spacing and one primary action per screen']],
     ['H9', 'Help users recognize, diagnose and recover from errors', ['Error messages say what went wrong and how to fix it', 'Error summary with links that jump to each field', 'Specific log-in errors (unknown email vs. wrong password)', 'Friendly “page not found” with ways back']],
     ['H10', 'Help and documentation', ['Searchable Help page with step-by-step guides', 'Status guide, payment options and claiming instructions', 'Contextual “How it works” links next to each task']],
